@@ -1,0 +1,74 @@
+[
+  {
+    "ticket_id": "TKT-101",
+    "customer_query": "How do I set up UPI Lite X for offline payments? The toggle is missing.",
+    "agent_notes": "Customer on Android 15 couldn't find UPI Lite X. Explained that UPI Lite X requires NFC-enabled hardware and must be activated inside Settings > Offline Wallet, not the main UPI screen.",
+    "resolution_summary": "Guided user to Settings > Offline Wallet to enable NFC-based UPI Lite X.",
+    "kb_search_queries": ["UPI Lite X setup", "offline UPI payment missing"],
+    "kb_helpful": false,
+    "handle_time_sec": 780
+  },
+  {
+    "ticket_id": "TKT-102",
+    "customer_query": "UPI Lite X offline wallet top up keeps failing on my phone",
+    "agent_notes": "User tried loading ₹1000 into UPI Lite X. Advised that max per-transaction offline limit is ₹500 and total wallet cap is ₹2000 per NPCI guidelines.",
+    "resolution_summary": "Resolved by lowering top-up amount to ₹500.",
+    "kb_search_queries": ["UPI Lite X limit", "offline wallet topup error"],
+    "kb_helpful": false,
+    "handle_time_sec": 690
+  },
+  {
+    "ticket_id": "TKT-103",
+    "customer_query": "Where is the option for UPI Lite X offline payment?",
+    "agent_notes": "Walked user through enabling NFC first in phone settings, then opening Settings > Offline Wallet.",
+    "resolution_summary": "Enabled NFC and activated UPI Lite X.",
+    "kb_search_queries": ["UPI Lite X", "enable offline payments"],
+    "kb_helpful": false,
+    "handle_time_sec": 640
+  },
+  {
+    "ticket_id": "TKT-104",
+    "customer_query": "Why did my refund take 10 seconds instead of 5 days? Is this a glitch?",
+    "agent_notes": "KB still says 3-5 days for all UPI refunds. Checked internal Slack #product-updates: last week we launched Instant IMPS/UPI Refunds for cancelled orders under ₹2,000.",
+    "resolution_summary": "Confirmed instant refund under ₹2,000 is an intended new feature.",
+    "kb_search_queries": ["instant refund under 2000", "refund timeline UPI"],
+    "kb_helpful": false,
+    "handle_time_sec": 620
+  },
+  {
+    "ticket_id": "TKT-105",
+    "customer_query": "Cancelled order of ₹1,450, agent told me earlier it takes 5 days but got it immediately",
+    "agent_notes": "Updated user about the new Instant Refund policy for cancellations below ₹2,000. Above ₹2,000 still takes 3-5 business days.",
+    "resolution_summary": "Clarified ₹2,000 threshold for instant vs standard refunds.",
+    "kb_search_queries": ["instant refund limit", "refund policy update"],
+    "kb_helpful": false,
+    "handle_time_sec": 610
+  },
+  {
+    "ticket_id": "TKT-106",
+    "customer_query": "I am travelling in London and not getting login OTP on my Indian SIM",
+    "agent_notes": "Searched 'international login OTP' and found nothing. Found it buried inside the KYC article! Told user to switch to Email OTP in Security Settings > Fallback Login.",
+    "resolution_summary": "Switched user 2FA to Email OTP for international travel.",
+    "kb_search_queries": ["international roaming OTP", "login abroad no SMS"],
+    "kb_helpful": false,
+    "handle_time_sec": 850
+  },
+  {
+    "ticket_id": "TKT-107",
+    "customer_query": "Not receiving SMS OTP outside India, cannot log into account",
+    "agent_notes": "Had to ask team lead on Slack because search for 'OTP abroad' returned zero results. Info is hidden inside kyc_verification.md.",
+    "resolution_summary": "Enabled Email OTP fallback login.",
+    "kb_search_queries": ["OTP abroad", "SMS not working roaming"],
+    "kb_helpful": false,
+    "handle_time_sec": 740
+  },
+  {
+    "ticket_id": "TKT-108",
+    "customer_query": "How do I pause my UPI Autopay mandate for 15 days?",
+    "agent_notes": "Sent standard Autopay KB link. User paused successfully.",
+    "resolution_summary": "Shared UPI Autopay guide.",
+    "kb_search_queries": ["pause UPI autopay"],
+    "kb_helpful": true,
+    "handle_time_sec": 180
+  }
+]

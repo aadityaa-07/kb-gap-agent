@@ -1,0 +1,9 @@
+streamlit
+langgraph
+langchain-google-genai
+pydantic
+sentence-transformers
+scikit-learn
+faiss-cpu
+textstat
+numpy
