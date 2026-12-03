@@ -6,103 +6,115 @@ from agent.graph import build_agent
 
 st.set_page_config(page_title="KB Gap Detection & Drafting Agent", layout="wide")
 
-# Inject Twilight Glassmorphism Theme (#0B1B32, #0D1E4C, #26415E, #83A6CE, #C48CB3, #E5C9D7)
+# Inject Twilight Glassmorphism UI CSS
 st.markdown("""
 <style>
-    /* 1. Twilight Gradient Background */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    /* 1. Twilight Gradient Canvas */
     [data-testid="stAppViewContainer"] {
-        background: linear-gradient(135deg, #0B1B32 0%, #0D1E4C 32%, #26415E 65%, #83A6CE 88%, #C48CB3 100%);
+        background: linear-gradient(135deg, #0B1B32 0%, #26415E 48%, #4C2A45 100%);
         background-attachment: fixed;
+        color: #E5C9D7;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    /* 2. Frosted Glass Sidebar */
+    [data-testid="stSidebar"] {
+        background: rgba(13, 30, 76, 0.72) !important;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-right: 1px solid rgba(229, 201, 215, 0.14);
+    }
+
+    /* 3. Typography & Hierarchy */
+    h1, h2, h3 {
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em;
+    }
+
+    p, span, label, li {
         color: #E5C9D7;
     }
 
-    /* Frosted Top Header */
-    [data-testid="stHeader"] {
-        background: rgba(11, 27, 50, 0.25);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-
-    /* 2. Frosted Glass Sidebar (#0D1E4C) */
-    [data-testid="stSidebar"] {
-        background: rgba(13, 30, 76, 0.58) !important;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-right: 1px solid rgba(229, 201, 215, 0.22);
-    }
-
-    /* 3. Glassmorphism Cards, Metrics & Expanders (#26415E + #E5C9D7 border) */
+    /* 4. Frosted Glass Cards, Metrics & Expanders */
     [data-testid="stMetric"],
     [data-testid="stExpander"],
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: rgba(38, 65, 94, 0.42);
+        background: rgba(11, 27, 50, 0.45);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(229, 201, 215, 0.28) !important;
-        border-radius: 16px !important;
-        padding: 14px 18px;
-        box-shadow: 0 8px 32px rgba(11, 27, 50, 0.45);
+        border: 1px solid rgba(229, 201, 215, 0.18) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 8px 32px rgba(11, 27, 50, 0.35);
     }
 
-    /* Nested metrics inside bordered cards stay clean without double-padding */
+    [data-testid="stMetric"] {
+        padding: 1rem 1.25rem;
+    }
+
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        padding: 1.25rem;
+    }
+
     div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMetric"] {
-        background: rgba(13, 30, 76, 0.45);
-        padding: 12px 14px;
+        background: rgba(38, 65, 94, 0.38);
     }
 
-    /* 4. Typography & Accents */
-    h1, h2, h3 {
-        color: #FFFFFF !important;
-        text-shadow: 0 2px 10px rgba(11, 27, 50, 0.45);
-    }
-    [data-testid="stCaptionContainer"] {
-        color: #E5C9D7 !important;
-        opacity: 0.9;
-    }
-    [data-testid="stMetricLabel"] {
-        color: #83A6CE !important;
-        font-weight: 600;
-    }
     [data-testid="stMetricValue"] {
-        color: #E5C9D7 !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
     }
 
-    /* 5. Primary & Download Glass Buttons (#C48CB3 -> #83A6CE) */
-    .stButton > button,
-    .stDownloadButton > button {
-        background: linear-gradient(135deg, rgba(196, 140, 179, 0.9), rgba(131, 166, 206, 0.9)) !important;
+    [data-testid="stMetricLabel"] {
+        color: #C48CB3 !important;
+        font-weight: 600 !important;
+    }
+
+    /* 5. Pill Buttons */
+    .stButton > button, .stDownloadButton > button {
+        background: linear-gradient(135deg, #C48CB3 0%, #83A6CE 100%) !important;
         color: #0B1B32 !important;
         font-weight: 700 !important;
-        border: 1px solid rgba(229, 201, 215, 0.55) !important;
-        border-radius: 12px !important;
-        backdrop-filter: blur(8px);
-        transition: all 0.25s ease;
-    }
-    .stButton > button:hover,
-    .stDownloadButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(196, 140, 179, 0.45);
-        border-color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 999px !important;
+        padding: 0.6rem 1.4rem !important;
+        box-shadow: 0 4px 18px rgba(196, 140, 179, 0.35);
+        transition: all 0.2s ease;
     }
 
-    /* 6. Glass Tabs & Code Surfaces */
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 24px rgba(131, 166, 206, 0.5);
+    }
+
+    /* 6. Tabs & Code Blocks */
     .stTabs [data-baseweb="tab-list"] {
-        background: rgba(11, 27, 50, 0.45);
-        border-radius: 12px;
+        background: rgba(11, 27, 50, 0.4);
+        border-radius: 10px;
         padding: 4px;
-        border: 1px solid rgba(229, 201, 215, 0.2);
+        gap: 6px;
     }
+
     .stTabs [data-baseweb="tab"] {
-        color: #83A6CE;
-    }
-    .stTabs [aria-selected="true"] {
-        background: rgba(196, 140, 179, 0.35) !important;
-        color: #FFFFFF !important;
         border-radius: 8px;
+        color: #E5C9D7;
+        font-weight: 500;
     }
+
+    .stTabs [aria-selected="true"] {
+        background: rgba(196, 140, 179, 0.28) !important;
+        color: #FFFFFF !important;
+    }
+
     pre, code {
-        background: rgba(11, 27, 50, 0.72) !important;
-        border: 1px solid rgba(131, 166, 206, 0.28) !important;
+        background-color: rgba(11, 27, 50, 0.65) !important;
+        border: 1px solid rgba(229, 201, 215, 0.14) !important;
         border-radius: 10px !important;
     }
 </style>
@@ -111,14 +123,26 @@ st.markdown("""
 st.title("Self-Healing Knowledge Base Agent")
 st.caption("Detects emerging support gaps from ticket logs, audits existing docs, and drafts Indian-consumer-ready articles + FAQ widgets.")
 
-# Sidebar Configuration
+# Sidebar Configuration (Server key stays hidden; optional override input stays empty)
 with st.sidebar:
     st.header("Configuration")
-    raw_key = st.text_input("Google Gemini API Key", type="password", value=os.getenv("GOOGLE_API_KEY", ""))
-    # Strip any hidden Unicode directional characters (e.g., \u2069) on paste
-    clean_key = re.sub(r"[^\x21-\x7E]", "", raw_key)
-    if clean_key:
-        os.environ["GOOGLE_API_KEY"] = clean_key
+    try:
+        server_key = st.secrets.get("GOOGLE_API_KEY", "")
+    except Exception:
+        server_key = ""
+    if not server_key:
+        server_key = os.getenv("GOOGLE_API_KEY", "")
+
+    user_key = st.text_input(
+        "Google Gemini API Key (Optional Override)",
+        type="password",
+        value="",
+        placeholder="Configured via server secrets",
+        help="Leave blank to use the deployed server key, or enter your own Gemini API key."
+    )
+    active_key = re.sub(r"[^\x21-\x7E]", "", user_key) or re.sub(r"[^\x21-\x7E]", "", server_key)
+    if active_key:
+        os.environ["GOOGLE_API_KEY"] = active_key
 
     handle_threshold = st.slider("High Handle Time Threshold (sec)", 300, 1200, 600, step=60)
 
@@ -173,7 +197,7 @@ with st.expander("Inspect Input Tickets & Existing Knowledge Base", expanded=Fal
 # Run Agent Button
 if st.button("Run Knowledge Gap Analysis", type="primary"):
     if not os.environ.get("GOOGLE_API_KEY"):
-        st.error("Please enter your Google Gemini API key in the sidebar.")
+        st.error("Please configure GOOGLE_API_KEY in Streamlit Secrets or enter one in the sidebar.")
         st.stop()
 
     with st.spinner("Filtering tickets, clustering queries, auditing FAISS vector store, and drafting docs..."):
@@ -201,7 +225,7 @@ if st.button("Run Knowledge Gap Analysis", type="primary"):
 
         st.markdown("<br>", unsafe_allow_html=True)
 
-        # Render Each Identified Gap Cluster inside a Frosted Glass Card
+        # Render Each Identified Gap Cluster
         for rep in reports:
             with st.container(border=True):
                 badge_color = {"ABSENT": "red", "INCOMPLETE": "orange", "MISINDEXED": "blue"}.get(rep["gap_status"], "gray")
